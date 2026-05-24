@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ product[1] }} - Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
+    <style>
+        /* Small style addition to ensure reviews are clean */
+        .review-card {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            background-color: #ffffff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="header-bar">
+        <h1>Product Details</h1>
+        <div>
+            <a href="/products">Back to Products</a> | 
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+    
+    <div class="admin-container" style="max-width: 800px;">
+        
+        <h2>{{ product[1] }}</h2>
+        <p style="font-size: 1.2em;"><strong>Price:</strong> <span style="color: #c0392b;">${{ product[2] }}</span></p>
+        <p>Product ID: <small>{{ product[0] }}</small></p>
+        
+        <hr>
+
+        <h3>Submit a Review</h3>
+        <p>You are reviewing as: **{{ session.get('user_name') }}**</p>
+        
+        <form method="POST" action="{{ url_for('view_product', id=product[0]) }}">
+            
+            <label for="rating">Rating:</label>
+            <select name="rating" id="rating" required style="width: auto;">
+                <option value="5">⭐⭐⭐⭐⭐ (5 Stars)</option>
+                <option value="4">⭐⭐⭐⭐ (4 Stars)</option>
+                <option value="3">⭐⭐⭐ (3 Stars)</option>
+                <option value="2">⭐⭐ (2 Stars)</option>
+                <option value="1">⭐ (1 Star)</option>
+            </select><br><br>
+
+            <label for="review_text">Your Review:</label><br>
+            <textarea name="review_text" id="review_text" rows="4" style="width: 100%;" required></textarea><br><br>
+            
+            <button type="submit" class="btn-primary" style="width: auto;">Post Review</button>
+        </form>
+
+        <hr>
+        
+        <h3>Customer Reviews ({{ reviews|length }})</h3>
+        {% for review in reviews %}
+            <div class="review-card">
+                <p><strong>User:</strong> {{ review.user_name }}</p>
+                <p><strong>Rating:</strong> 
+                    {% for _ in range(review.rating) %}⭐{% endfor %} 
+                    ({{ review.rating }}/5)
+                </p>
+                <p>{{ review.review }}</p>
+                <small style="color: #7f8c8d;">Posted on: {{ review.date.strftime('%Y-%m-%d %H:%M') }}</small>
+            </div>
+        {% else %}
+            <p>No reviews yet for this product. Be the first!</p>
+        {% endfor %}
+
+    </div>
+</body>
+</html>

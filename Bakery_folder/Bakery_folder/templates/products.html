@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Our Bakery Products</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="header-bar">
+        <h1>Welcome to the Bakery!</h1>
+        <div>
+            <a href="{{ url_for('view_cart') }}">
+                🛒 Cart ({{ session.get('cart', {})|length }}) 
+            </a> 
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+    
+    <div class="admin-container" style="max-width: 900px;">
+        <h2>Available Products</h2>
+        
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Action</th>
+            </tr>
+
+            {% for p in products %}
+            <tr>
+                <td>{{ p[0] }}</td>
+                <td>{{ p[1] }}</td>
+                <td>${{ p[2] }}</td>
+                
+                <td>
+                    <a href="{{ url_for('view_product', id=p[0]) }}" class="btn-primary" style="padding: 5px 10px;">View Details</a>
+                    
+                    <form style="display:inline; margin-left: 10px;" method="POST" 
+                          action="{{ url_for('add_to_cart', id=p[0]) }}">
+                        <button type="submit" class="btn-primary" style="background-color: #27ae60;">
+                            Add to Cart
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4">No products are currently available.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Manage Products</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+   <div class="header-bar">
+    <h1>Bakery Product Management</h1>
+    
+    <div class="nav-links">
+        <a href="/logout" class="logout-btn">Logout</a> 
+    </div>
+</div>
+    <div class="admin-container">
+        
+        <h2>Admin - Manage Products</h2>
+        
+        <div class="action-row">
+            
+            <form method="GET" action="{{ url_for('admin_products') }}" style="display: flex; align-items: center;">
+                <input type="text" name="query" placeholder="Search by Name or ID..." 
+                       value="{{ request.args.get('query', '') }}">
+                <button type="submit" class="btn-primary" style="margin-left: 10px;">Search</button>
+                {% if request.args.get('query') %}
+                    <a href="{{ url_for('admin_products') }}" style="margin-left: 10px; color: #7f8c8d;">Clear</a>
+                {% endif %}
+            </form>
+            
+            <a href="/admin/product/add" class="btn-primary">Add New Product</a>
+            
+        </div>
+        
+        <table border="1">
+            <tr><th>ID</th><th>Name</th><th>Price</th><th>Supplier ID</th><th>Actions</th></tr>
+            {% for p in products %}
+            <tr>
+                <td>{{ p[0] }}</td>
+                <td>{{ p[1] }}</td>
+                <td>{{ p[2] }}</td>
+                <td>{{ p[3] }}</td>
+                <td>
+                    <a href="/admin/product/edit/{{ p[0] }}" class="btn-primary" style="padding: 8px 12px;">Edit</a> 
+                    
+                    <form style="display:inline; margin-left: 5px;" method="POST" 
+                          action="{{ url_for('delete_product', id=p[0]) }}"
+                          onsubmit="return confirm('Are you sure you want to delete product {{ p[1] }}?');">
+                        <button type="submit" class="btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        
+    </div>
+
+</body>
+</html>

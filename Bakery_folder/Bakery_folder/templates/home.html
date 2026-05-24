@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bakery Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Welcome to the Bakery</h1>
+
+    {% if session.user_name %}
+
+        <p>Hello, {{ session.user }}! <a href="/logout">Logout</a></p>
+    {% else %}
+        <a href="/login">Login</a> | <a href="/signup">Signup</a>
+    {% endif %}
+</body>
+</html>

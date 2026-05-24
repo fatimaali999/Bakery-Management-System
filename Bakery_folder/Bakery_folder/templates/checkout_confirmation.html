@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Confirmed</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="header-bar">
+        <h1>Order Confirmed</h1>
+        <div>
+            <a href="{{ url_for('products') }}">Shop More</a> | 
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+    
+    <div class="admin-container" style="max-width: 600px; text-align: center;">
+        <h2>Thank You for Your Order!</h2>
+        <p style="font-size: 1.1em; color: #27ae60;">Your purchase has been successfully placed (Simulation).</p>
+        <p>Your cart has been cleared. We hope you enjoy your delicious bakery items!</p>
+        
+        <div style="margin-top: 30px;">
+            <a href="{{ url_for('products') }}" class="btn-primary" style="padding: 10px 20px;">Continue Shopping</a>
+        </div>
+    </div>
+</body>
+</html>
